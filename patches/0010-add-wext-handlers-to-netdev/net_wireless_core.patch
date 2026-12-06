@@ -11,7 +11,7 @@
  	device_initialize(&rdev->wiphy.dev);
  	rdev->wiphy.dev.class = &ieee80211_class;
  	rdev->wiphy.dev.platform_data = rdev;
-@@ -1547,6 +1543,10 @@ void cfg80211_init_wdev(struct wireless_
+@@ -1548,6 +1544,10 @@ void cfg80211_init_wdev(struct wireless_
  	wiphy_work_init(&wdev->pmsr_free_wk, cfg80211_pmsr_free_wk);
  
  #ifdef CONFIG_CFG80211_WEXT
