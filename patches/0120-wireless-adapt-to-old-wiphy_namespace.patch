@@ -1,0 +1,38 @@
+From 252f12358c8aeb206a0d3a2d5ce22f96c9ac0823 Mon Sep 17 00:00:00 2001
+From: Hauke Mehrtens <hauke@hauke-m.de>
+Date: Sun, 6 Dec 2026 13:51:57 +0100
+Subject: wireless: adapt to old wiphy_namespace()
+
+The function signature changed in this upstream commit:
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=e3b2cf6e5dba416a03152f299d99982dfe1e861d
+
+Signed-off-by: Hauke Mehrtens <hauke@hauke-m.de>
+---
+ net/wireless/sysfs.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+--- a/net/wireless/sysfs.c
++++ b/net/wireless/sysfs.c
+@@ -154,12 +154,22 @@ static SIMPLE_DEV_PM_OPS(wiphy_pm_ops, w
+ #define WIPHY_PM_OPS NULL
+ #endif
+ 
++#if LINUX_VERSION_IS_LESS(7,1,0) &&			\
++	!LINUX_VERSION_IN_RANGE(6,18,65, 6,19,0)
++static const void *wiphy_namespace(const struct device *d)
++{
++       struct wiphy *wiphy = container_of(d, struct wiphy, dev);
++
++       return wiphy_net(wiphy);
++}
++#else
+ static const struct ns_common *wiphy_namespace(const struct device *d)
+ {
+ 	struct wiphy *wiphy = container_of(d, struct wiphy, dev);
+ 
+ 	return to_ns_common(wiphy_net(wiphy));
+ }
++#endif
+ 
+ struct class ieee80211_class = {
+ 	.name = "ieee80211",
