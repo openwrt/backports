@@ -8,6 +8,8 @@ MS_EXTENSION := $(call cc-option,-fms-anonymous-structs)
 ifeq ($(MS_EXTENSION),)
   MS_EXTENSION := $(call cc-option,-fms-extensions)
 endif
+# clang warns about the extension even when it is turned on
+MS_EXTENSION += $(call backport-cc-disable-warning, microsoft-anon-tag)
 NOSTDINC_FLAGS += \
 	-I$(M)/backport-include/ \
 	-I$(M)/backport-include/uapi \
